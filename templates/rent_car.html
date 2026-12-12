@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    Авторизация
+{% endblock title %}
+
+{% block content %}
+
+    <div class="form-container">
+        <h1>Заказ машины</h1>
+        <form method='post'>
+            {% csrf_token %}
+            {{ form|crispy }}
+            <button type="submit" class="btn btn-primary w-100 mb-2">Создать заявку</button>
+        </form>
+        <a href="{% url "cabinet" %}" class="btn btn-secondary w-100">Назад</a>
+    </div>
+
+{% endblock content %}

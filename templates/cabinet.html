@@ -27,5 +27,6 @@
         {% empty %}
             <p>У Вас пока нет заявок</p>
         {% endfor %}
+        <a href="{% url "rent_car" %}" class="btn btn-primary w-100 mt-4">Арендовать машину</a>
     </div>
 {% endblock content %}
