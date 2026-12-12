@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Личный кабинет
+{% endblock title %}
+
+{% block content %}
+    <div class="text-center">
+        <h1>Личный кабинет</h1>
+        <p>Добро пожаловать, {{ user.full_name }}</p>
+
+        <h2 class="mb-4">Мои заявки</h2>
+
+        <div class="row g-3">
+            {% for order in orders %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3>Заявка №{{ order.pk }}</h3>
+                            <p>Машина: {{ order.car.name }} {{ order.car.type }}</p>
+                            <p>Дата: {{ order.date }}</p>
+                            <p>Оплата: {{ order.get_payment_method_display }}</p>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        {% empty %}
+            <p>У Вас пока нет заявок</p>
+        {% endfor %}
+    </div>
+{% endblock content %}
