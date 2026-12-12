@@ -133,6 +133,8 @@ MAILERS = {
     },
 }
 
+AUTH_USER_MODEL = 'main.User'
+
 # LOGIN_URL = 'login'
 # LOGIN_REDIRECT_URL = 'cabinet'
 # LOGOUT_REDIRECT_URL = 'index'
